@@ -1,0 +1,384 @@
+import { useEffect, useRef, useState } from 'react'
+import { config as c } from './config'
+import Modal from './Modal'
+import Icon from './Icon'
+
+const NAV = ['Home', 'Projects', 'Certificates', 'Hackathons', 'Contact']
+const sid = (n) => n.toLowerCase()
+
+function Socials() {
+  return (
+    <div className="socials">
+      {Object.entries(c.socials).map(([k, u]) =>
+        u ? <a key={k} href={u} target="_blank" rel="noreferrer" aria-label={k}><Icon n={k} /></a>
+          : <span key={k} aria-disabled="true" title="Add this URL in src/config.js"><Icon n={k} /></span>)}
+    </div>
+  )
+}
+
+function Resume({ className = 'btn ghost' }) {
+  return <a className={className} href={c.resume} download>Download Resume <Icon n="download" size={16} /></a>
+}
+
+function Heading({ title, sub }) {
+  return <div className="heading reveal"><h2>{title}</h2><p>{sub}</p></div>
+}
+
+function StatusBadge({ id, status }) {
+  if (!status) return null
+  const isPrize = id === 'second-prize-technical-web-developing'
+  return (
+    <span className={'status-badge' + (isPrize ? ' prize' : '')}>
+      {isPrize && <Icon n="trophy" size={14} />}
+      {status}
+    </span>
+  )
+}
+
+function Thumb({ p, big, icon, label }) {
+  const [broken, setBroken] = useState(false)
+  useEffect(() => setBroken(false), [p.image])
+  const title = p.name || p.title || 'Item'
+  const alt = icon ? `${title} certificate` : title
+  if (p.image && !broken) {
+    return <img src={p.image} alt={alt} width={800} height={500} loading="lazy" onError={() => setBroken(true)} />
+  }
+  if (icon) {
+    return (
+      <div className={'thumb ph' + (big ? ' big' : '')} role="img" aria-label={alt}>
+        <Icon n={icon} size={big ? 44 : 34} />
+        <small>{label || title}</small>
+      </div>
+    )
+  }
+  return <div className={'thumb' + (big ? ' big' : '')} aria-label={title + ' (add an image in config.js)'}><span>{title.split(' ').map((w) => w[0]).join('')}</span></div>
+}
+
+function Lightbox({ item, icon, zoom, onToggleZoom }) {
+  const [broken, setBroken] = useState(false)
+  useEffect(() => setBroken(false), [item?.image])
+  const title = item.name || item.title || 'Certificate'
+  const alt = `${title} certificate`
+  if (!item.image || broken) {
+    return (
+      <div className="pimg big contain">
+        <div className="thumb ph big" role="img" aria-label={alt}>
+          <Icon n={icon} size={44} />
+          <small>Image not found: {item.image}</small>
+        </div>
+      </div>
+    )
+  }
+  return (
+    <div className="lightbox">
+      <div className={'lightbox-scroll' + (zoom ? ' zoomed' : '')}>
+        <button type="button" className="lightbox-btn" onClick={onToggleZoom} aria-label={zoom ? 'Reset certificate image size' : 'Click to enlarge certificate image'}>
+          <img src={item.image} alt={alt} width={1200} height={850} loading="lazy" onError={() => setBroken(true)} />
+        </button>
+      </div>
+      <div className="lightbox-bar">
+        <small className="muted">{zoom ? 'Scroll or pinch to inspect · click image to fit' : 'Click image to enlarge'}</small>
+        <button type="button" className="btn ghost sm" onClick={onToggleZoom}>
+          <Icon n="zoom" size={15} /> {zoom ? 'Fit to view' : 'Enlarge'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default function App() {
+  const [theme, setTheme] = useState(() => localStorage.getItem('dv-theme') || 'day')
+  const [active, setActive] = useState('home')
+  const [menu, setMenu] = useState(false)
+  const [about, setAbout] = useState(false)
+  const [proj, setProj] = useState(null)
+  const [cert, setCert] = useState(null)
+  const [hack, setHack] = useState(null)
+  const [zoom, setZoom] = useState(false)
+  const [cat, setCat] = useState('All')
+  const [certCat, setCertCat] = useState('All')
+  const [top, setTop] = useState(false)
+  const bar = useRef(null)
+  const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
+  const [err, setErr] = useState({})
+  const [status, setStatus] = useState(null)
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    localStorage.setItem('dv-theme', theme)
+  }, [theme])
+
+  // reveal-once + active section (IntersectionObserver)
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
+    }), { threshold: 0.12 })
+    document.querySelectorAll('.reveal:not(.in)').forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  })
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-45% 0px -50% 0px' })
+    NAV.forEach((n) => io.observe(document.getElementById(sid(n))))
+    return () => io.disconnect()
+  }, [])
+
+  // one rAF-throttled scroll handler: progress bar, parallax, back-to-top
+  useEffect(() => {
+    let raf = 0
+    const run = () => {
+      raf = 0
+      const y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight
+      bar.current.style.transform = `scaleX(${h > 0 ? y / h : 0})`
+      document.documentElement.style.setProperty('--py', Math.min(y, 800) + '')
+      setTop(y > 500)
+    }
+    const on = () => { if (!raf) raf = requestAnimationFrame(run) }
+    addEventListener('scroll', on, { passive: true }); run()
+    return () => removeEventListener('scroll', on)
+  }, [])
+
+  useEffect(() => { setZoom(false) }, [cert, hack])
+
+  const go = (id) => { setMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+  const cats = ['All', ...new Set(c.projects.map((p) => p.category))]
+  const list = c.projects.filter((p) => cat === 'All' || p.category === cat)
+  const certCats = ['All', ...new Set(c.certificates.map((x) => x.category))]
+  const certList = c.certificates.filter((x) => certCat === 'All' || x.category === certCat)
+
+  async function submit(e) {
+    e.preventDefault()
+    const er = {}
+    if (!f.name.trim()) er.name = 'Enter your name'
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Enter a valid email'
+    if (!f.subject.trim()) er.subject = 'Enter a subject'
+    if (f.message.trim().length < 10) er.message = 'Write at least 10 characters'
+    setErr(er); setStatus(null)
+    if (Object.keys(er).length) return
+    const ep = import.meta.env.VITE_FORM_ENDPOINT
+    if (!ep) return setStatus({ ok: false, t: 'The contact form is not connected yet, so your message was NOT sent. Set VITE_FORM_ENDPOINT in .env.' })
+    try {
+      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(f) })
+      if (!r.ok) throw new Error()
+      setStatus({ ok: true, t: 'Message sent. Thank you!' }); setF({ name: '', email: '', subject: '', message: '' })
+    } catch { setStatus({ ok: false, t: 'Sending failed. Please try again later.' }) }
+  }
+  const field = (k, label, area) => (
+    <label className="fld">{label}
+      {area ? <textarea rows="5" value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} aria-invalid={!!err[k]} />
+        : <input type={k === 'email' ? 'email' : 'text'} value={f[k]} onChange={(e) => setF({ ...f, [k]: e.target.value })} aria-invalid={!!err[k]} />}
+      {err[k] && <em>{err[k]}</em>}
+    </label>
+  )
+
+  return (
+    <>
+      <div className="progress" ref={bar} />
+      <header className="nav">
+        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); go('home') }}><b>DV</b><span>DEV_VERSE</span></a>
+        <nav className={menu ? 'open' : ''} aria-label="Main">
+          {NAV.map((n) => <a key={n} href={'#' + sid(n)} className={active === sid(n) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}
+        </nav>
+        <div className="nav-r">
+          <button className="icon-btn" onClick={() => setTheme(theme === 'day' ? 'night' : 'day')} aria-label={`Switch to ${theme === 'day' ? 'night (blue)' : 'day (red)'} theme`}><Icon n={theme === 'day' ? 'sun' : 'moon'} /></button>
+          <button className="btn ghost talk" onClick={() => go('contact')}>Let's Talk <Icon n="arrow" size={16} /></button>
+          <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}><Icon n="menu" /></button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" className="hero">
+          <div className="glow" /><i className="cube c1" /><i className="cube c2" /><i className="cube c3" />
+          <div className="hero-l">
+            <span className="badge reveal">👋 Welcome to my <b>Portfolio</b> <u /></span>
+            <h1 className="reveal">Hi, I'm<br /><em>{c.name}</em></h1>
+            <p className="role reveal">{c.tagline}</p>
+            <p className="intro reveal">{c.intro} 🚀</p>
+            <div className="row reveal">
+              <button className="btn solid" onClick={() => setAbout(true)}><Icon n="user" size={16} /> About Me <Icon n="arrow" size={16} /></button>
+              <Resume />
+            </div>
+            <div className="reveal"><Socials /></div>
+          </div>
+          <div className="hero-r"><div className="ring" /><img src={c.photo} alt={c.name} fetchpriority="high" /></div>
+          <button className="scroll-ind" onClick={() => go('projects')} aria-label="Scroll down"><span>Scroll Down</span><Icon n="down" size={16} /></button>
+          <div className="features">
+            {c.features.map(([ic, t, s], i) => (
+              <div key={t} className="card feat reveal" style={{ '--d': i * 90 + 'ms' }}><Icon n={ic} size={30} /><div><b>{t}</b><small>{s}</small></div></div>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className="sec">
+          <Heading title="My Projects" sub="A showcase of my work" />
+          <div className="chips reveal">{cats.map((k) => <button key={k} className={'chip' + (cat === k ? ' on' : '')} onClick={() => setCat(k)}>{k}</button>)}</div>
+          <div className="grid">
+            {list.map((p, i) => (
+              <article key={p.id} className="card proj reveal" style={{ '--d': i * 90 + 'ms' }} tabIndex="0" role="button" onClick={() => setProj(p)} onKeyDown={(e) => e.key === 'Enter' && setProj(p)}>
+                <div className="pimg"><Thumb p={p} /></div>
+                <div className="pbody">
+                  <small className="cat">{p.category}</small><h3>{p.name}</h3><p>{p.short}</p>
+                  <div className="tags">{p.tech.length ? p.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
+                  <div className="row" onClick={(e) => e.stopPropagation()}>
+                    <button className="btn solid sm" onClick={() => setProj(p)}>View Details</button>
+                    {p.github ? <a className="btn ghost sm" href={p.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub</button>}
+                    {p.demo ? <a className="btn ghost sm" href={p.demo} target="_blank" rel="noreferrer">Live Demo</a> : <button className="btn ghost sm" disabled>Live Demo</button>}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="certificates" className="sec">
+          <Heading title="Certificates" sub="Verified awards, internships, workshops, and academic competitions" />
+          <div className="chips reveal">{certCats.map((k) => <button key={k} className={'chip' + (certCat === k ? ' on' : '')} onClick={() => setCertCat(k)}>{k}</button>)}</div>
+          <div className="grid">
+            {certList.map((item, i) => (
+              <article key={`${certCat}-${item.id}`} className="card proj reveal" style={{ '--d': i * 70 + 'ms' }} tabIndex="0" role="button" onClick={() => setCert(item)} onKeyDown={(e) => e.key === 'Enter' && setCert(item)}>
+                <div className="pimg contain"><Thumb p={item} icon="award" label="Certificate image unavailable" /></div>
+                <div className="pbody">
+                  <div className="meta-row">
+                    <small className="cat">{item.category}</small>
+                    <StatusBadge id={item.id} status={item.status} />
+                  </div>
+                  <h3>{item.title}</h3>
+                  <p className="muted">{item.issuer}</p>
+                  {item.date && <p className="muted"><small>{item.date}</small></p>}
+                  <div className="row" onClick={(e) => e.stopPropagation()}>
+                    <button className="btn solid sm" onClick={() => setCert(item)}>View Certificate</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="hackathons" className="sec">
+          <Heading title="Hackathons" sub="National-level hackathons and collaborative sprints" />
+          <div className="grid">
+            {c.hackathons.map((item, i) => (
+              <article key={item.id} className="card proj reveal" style={{ '--d': i * 90 + 'ms' }} tabIndex="0" role="button" onClick={() => setHack(item)} onKeyDown={(e) => e.key === 'Enter' && setHack(item)}>
+                <div className="pimg contain"><Thumb p={item} icon="trophy" label="Hackathon certificate unavailable" /></div>
+                <div className="pbody">
+                  <div className="meta-row">
+                    <StatusBadge id={item.id} status={item.status} />
+                  </div>
+                  <h3>{item.name}</h3>
+                  <p className="muted">{item.organizer}</p>
+                  {item.date && <p className="muted"><small>{item.date}</small></p>}
+                  {item.team && <p className="item-meta"><strong>Team:</strong> {item.team}</p>}
+                  {item.problemStatement && <p className="item-meta"><strong>Problem Statement:</strong> {item.problemStatement}</p>}
+                  {item.idea && <p className="item-meta"><strong>Idea:</strong> {item.idea}</p>}
+                  <p className="item-meta"><strong>Project:</strong> {item.project || <span className="muted">to be added</span>}</p>
+                  <div className="row" onClick={(e) => e.stopPropagation()}>
+                    <button className="btn solid sm" onClick={() => setHack(item)}>View Details</button>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="contact" className="sec">
+          <Heading title="Contact" sub="Let's build something together" />
+          <div className="contact">
+            <div className="card pad reveal">
+              <h3>Get in touch</h3>
+              <p className="muted">Email: {c.email ? <a href={`mailto:${c.email}`}>{c.email}</a> : 'add your email in src/config.js'}</p>
+              {c.location && <p className="muted">Location: {c.location}</p>}
+              {c.phone && <p className="muted">Phone: {c.phone}</p>}
+              <Socials />
+            </div>
+            <form className="card pad reveal" onSubmit={submit} noValidate>
+              {field('name', 'Name')}{field('email', 'Email')}{field('subject', 'Subject')}{field('message', 'Message', true)}
+              <button className="btn solid" type="submit">Send Message</button>
+              {status && <p role="status" className={'status ' + (status.ok ? 'ok' : 'bad')}>{status.t}</p>}
+            </form>
+          </div>
+        </section>
+      </main>
+
+      <footer className="foot">
+        <div className="logo"><b>DV</b><span>DEV_VERSE</span></div>
+        <nav aria-label="Footer">{NAV.map((n) => <a key={n} href={'#' + sid(n)} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}</nav>
+        <Socials />
+        <p>© {new Date().getFullYear()} {c.name} · Built with ❤️</p>
+      </footer>
+
+      {top && <button className="to-top" onClick={() => go('home')} aria-label="Back to top"><Icon n="up" /></button>}
+
+      <Modal open={about} onClose={() => setAbout(false)} label="About Me" wide>
+        <div className="about">
+          <aside><img src={c.photo} alt={c.name} /><h3>{c.name}</h3><p className="muted">{c.role}</p><Socials /><Resume className="btn ghost sm" /></aside>
+          <div>
+            <h2>About Me</h2><p>{c.about}</p>
+            <div className="card pad"><b>Education</b><p>{c.education.degree}<br /><span className="muted">{c.education.school} · {c.education.years} · {c.education.place}</span></p></div>
+            <div className="card pad"><b>Skills</b><div className="tags">{Object.values(c.skills).flat().map((s) => <span key={s.n}>{s.n}</span>)}</div></div>
+            <div className="stats">{c.stats.map((s) => <div key={s.label}><b>{s.value}</b><small>{s.label}</small></div>)}</div>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal open={!!proj} onClose={() => setProj(null)} label={proj?.name || 'Project'} wide>
+        {proj && (
+          <div className="pd">
+            <div className="pimg big"><Thumb p={proj} big /></div>
+            <h2>{proj.name}</h2><small className="cat">{proj.category}</small>
+            {proj.overview && <><h4>Overview</h4><p>{proj.overview}</p></>}
+            {proj.problem && <><h4>Problem</h4><p>{proj.problem}</p></>}
+            {proj.solution && <><h4>Solution</h4><p>{proj.solution}</p></>}
+            {proj.features?.length > 0 && <><h4>Key features</h4><ul>{proj.features.map((x) => <li key={x}>{x}</li>)}</ul></>}
+            <h4>Technologies</h4><div className="tags">{proj.tech.length ? proj.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
+            <div className="row">
+              {proj.github ? <a className="btn solid sm" href={proj.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub not added</button>}
+              {proj.demo ? <a className="btn solid sm" href={proj.demo} target="_blank" rel="noreferrer">Live Demo</a> : <button className="btn ghost sm" disabled>Live demo not added</button>}
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={!!cert} onClose={() => setCert(null)} label={cert?.title || 'Certificate'} wide>
+        {cert && (
+          <div className="pd">
+            <Lightbox item={cert} icon="award" zoom={zoom} onToggleZoom={() => setZoom((z) => !z)} />
+            <div className="meta-row">
+              <small className="cat">{cert.category}</small>
+              <StatusBadge id={cert.id} status={cert.status} />
+            </div>
+            <h2>{cert.title}</h2>
+            <p className="muted">{cert.issuer}</p>
+            {cert.date && <p className="item-meta"><strong>Date:</strong> {cert.date}</p>}
+            {cert.certId && <p className="item-meta"><strong>Certificate ID:</strong> {cert.certId}</p>}
+            {cert.description && <p className="item-meta">{cert.description}</p>}
+            <div className="row">
+              {cert.pdf && <a className="btn solid sm" href={cert.pdf} download><Icon n="download" size={16} /> Download original PDF</a>}
+            </div>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={!!hack} onClose={() => setHack(null)} label={hack?.name || 'Hackathon'} wide>
+        {hack && (
+          <div className="pd">
+            <Lightbox item={hack} icon="trophy" zoom={zoom} onToggleZoom={() => setZoom((z) => !z)} />
+            <div className="meta-row">
+              <StatusBadge id={hack.id} status={hack.status} />
+            </div>
+            <h2>{hack.name}</h2>
+            <p className="muted">{hack.organizer}</p>
+            {hack.date && <p className="item-meta"><strong>Date:</strong> {hack.date}</p>}
+            {hack.venue && <p className="item-meta"><strong>Venue:</strong> {hack.venue}</p>}
+            {hack.team && <p className="item-meta"><strong>Team:</strong> {hack.team}</p>}
+            {hack.problemStatement && <p className="item-meta"><strong>Problem Statement:</strong> {hack.problemStatement}</p>}
+            {hack.idea && <p className="item-meta"><strong>Idea:</strong> {hack.idea}</p>}
+            <p className="item-meta"><strong>Project:</strong> {hack.project || 'to be added'}</p>
+            {hack.certId && <p className="item-meta"><strong>Certificate ID:</strong> {hack.certId}</p>}
+            <div className="row">
+              {hack.pdf && <a className="btn solid sm" href={hack.pdf} download><Icon n="download" size={16} /> Download original PDF</a>}
+            </div>
+          </div>
+        )}
+      </Modal>
+    </>
+  )
+}
