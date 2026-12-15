@@ -117,6 +117,7 @@ export default function App() {
   const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
   const [err, setErr] = useState({})
   const [status, setStatus] = useState(null)
+  const [sending, setSending] = useState(false)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -178,20 +179,38 @@ export default function App() {
 
   async function submit(e) {
     e.preventDefault()
+    if (sending) return
     const er = {}
     if (!f.name.trim()) er.name = 'Enter your name'
-    if (!/^\S+@\S+\.\S+$/.test(f.email)) er.email = 'Enter a valid email'
+    if (!/^\S+@\S+\.\S+$/.test(f.email.trim())) er.email = 'Enter a valid email'
     if (!f.subject.trim()) er.subject = 'Enter a subject'
     if (f.message.trim().length < 10) er.message = 'Write at least 10 characters'
     setErr(er); setStatus(null)
     if (Object.keys(er).length) return
-    const ep = import.meta.env.VITE_FORM_ENDPOINT
+    const ep = import.meta.env.VITE_FORM_ENDPOINT?.trim()
     if (!ep) return setStatus({ ok: false, t: 'The contact form is not connected yet, so your message was NOT sent. Set VITE_FORM_ENDPOINT in .env.' })
+    setSending(true)
     try {
-      const r = await fetch(ep, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(f) })
-      if (!r.ok) throw new Error()
+      const r = await fetch(ep, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: f.name.trim(),
+          email: f.email.trim(),
+          subject: f.subject.trim(),
+          message: f.message.trim(),
+        }),
+      })
+      const data = await r.json().catch(() => null)
+      if (!r.ok || data?.ok === false || data?.success === false || data?.success === 'false') {
+        throw new Error(data?.error || data?.message || '')
+      }
       setStatus({ ok: true, t: 'Message sent. Thank you!' }); setF({ name: '', email: '', subject: '', message: '' })
-    } catch { setStatus({ ok: false, t: 'Sending failed. Please try again later.' }) }
+    } catch (ex) {
+      setStatus({ ok: false, t: ex?.message || 'Sending failed. Please try again later.' })
+    } finally {
+      setSending(false)
+    }
   }
   const field = (k, label, area) => (
     <label className="fld">{label}
@@ -351,7 +370,7 @@ export default function App() {
             </div>
             <form className="card pad reveal" onSubmit={submit} noValidate>
               {field('name', 'Name')}{field('email', 'Email')}{field('subject', 'Subject')}{field('message', 'Message', true)}
-              <button className="btn solid" type="submit">Send Message</button>
+              <button className="btn solid" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send Message'}</button>
               {status && <p role="status" className={'status ' + (status.ok ? 'ok' : 'bad')}>{status.t}</p>}
             </form>
           </div>
@@ -372,8 +391,22 @@ export default function App() {
           <aside><img src={c.photo} alt={c.name} /><h3>{c.name}</h3><p className="muted">{c.role}</p><Socials /><Resume className="btn ghost sm" /></aside>
           <div>
             <h2>About Me</h2><p>{c.about}</p>
-            <div className="card pad"><b>Education</b><p>{c.education.degree}<br /><span className="muted">{c.education.school} · {c.education.years} · {c.education.place}</span></p></div>
-            <div className="card pad"><b>Skills</b><div className="tags">{Object.values(c.skills).flat().map((s) => <span key={s.n}>{s.n}</span>)}</div></div>
+            <div className="card pad">
+              <b>Education</b>
+              <p>
+                <strong>{c.education.degree}</strong><br />
+                <span className="muted">{c.education.school}<br />{c.education.years}<br />{c.education.place}</span>
+              </p>
+            </div>
+            <div className="card pad">
+              <b>Skills</b>
+              {Object.entries(c.skills).map(([group, items]) => (
+                <div key={group} className="skill-group">
+                  <small className="skill-cat">{group}</small>
+                  <div className="tags">{items.map((s) => <span key={s.n}>{s.n}</span>)}</div>
+                </div>
+              ))}
+            </div>
             <div className="stats">{c.stats.map((s) => <div key={s.label}><b>{s.value}</b><small>{s.label}</small></div>)}</div>
           </div>
         </div>

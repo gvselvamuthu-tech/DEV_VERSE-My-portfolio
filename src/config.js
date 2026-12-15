@@ -109,9 +109,9 @@ export const config = {
   photo: '/images/profile.png',
   resume: '/resume/Selvamuthu_V_Resume.pdf', // put your PDF in public/resume/ with this name
   education: {
-    degree: 'Bachelor of Technology (B.Tech), Information Technology',
+    degree: 'Bachelor of Technology (B.Tech) – Information Technology',
     school: 'Excel Engineering College',
-    years: 'First Year CGPA: 8.1',
+    years: '2025 – 2029 | First Year CGPA: 8.1',
     place: 'Komarapalayam, Tamil Nadu, India',
   },
   email: 'gvselvamuthu@gmail.com',
@@ -136,14 +136,24 @@ export const config = {
     ['trophy', 'Continuous Learner', 'Always learning, always growing'],
     ['heart', 'Passionate Developer', 'Code with heart'],
   ],
-  // Level: Basic / Beginner for all (existing UI renders skill names as tags without percentages).
   skills: {
-    'Programming Languages': [{ n: 'Java', level: 'Basic / Beginner' }, { n: 'Python', level: 'Basic / Beginner' }],
-    'Frontend Development': [{ n: 'HTML', level: 'Basic / Beginner' }, { n: 'CSS', level: 'Basic / Beginner' }, { n: 'JavaScript', level: 'Basic / Beginner' }, { n: 'Bootstrap', level: 'Basic / Beginner' }],
-    'Backend Development': [{ n: 'Java Spring Boot', level: 'Basic / Beginner' }, { n: 'Python Flask', level: 'Basic / Beginner' }, { n: 'Node.js', level: 'Basic / Beginner' }, { n: 'Express.js', level: 'Basic / Beginner' }],
-    Database: [{ n: 'MySQL', level: 'Basic / Beginner' }, { n: 'MongoDB', level: 'Basic / Beginner' }],
-    'AI & Machine Learning': [{ n: 'Scikit-learn (Basic)', level: 'Basic / Beginner' }, { n: 'OpenCV', level: 'Basic / Beginner' }, { n: 'Tesseract OCR', level: 'Basic / Beginner' }],
-    'Development Tools': [{ n: 'Visual Studio Code', level: 'Basic / Beginner' }, { n: 'Git', level: 'Basic / Beginner' }, { n: 'GitHub', level: 'Basic / Beginner' }, { n: 'Antigravity', level: 'Basic / Beginner' }],
+    'Programming & Web Basics': [
+      { n: 'Java (Basic)', level: 'Basic' },
+      { n: 'Python (Basic)', level: 'Basic' },
+      { n: 'HTML (Basic)', level: 'Basic' },
+      { n: 'CSS (Basic)', level: 'Basic' },
+      { n: 'JavaScript (Basic)', level: 'Basic' },
+    ],
+    Databases: [
+      { n: 'MongoDB (Basic)', level: 'Basic' },
+      { n: 'MySQL (Basic)', level: 'Basic' },
+    ],
+    'Development Tools': [
+      { n: 'Visual Studio Code', level: 'Basic' },
+      { n: 'Antigravity', level: 'Basic' },
+      { n: 'GitHub', level: 'Basic' },
+      { n: 'Vercel', level: 'Basic' },
+    ],
   },
   projects,
   certificates,
