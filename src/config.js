@@ -102,7 +102,7 @@ export const hackathons = [
 export const config = {
   name: 'Selvamuthu V',
   role: 'Aspiring Full Stack Developer',
-  tagline: 'Aspiring Full Stack Developer | AI Enthusiast | Problem Solver',
+  tagline: 'B.Tech IT Student | Aspiring Full Stack Developer | Fast Learner | Always Ready to Learn & Build',
   intro: 'Turning ideas into innovative digital experiences with code, creativity and passion.',
   about:
     "I'm Selvamuthu V, a B.Tech Information Technology student at Excel Engineering College with a strong interest in Full Stack Development. I have basic knowledge of Java, Python, and web technologies. I enjoy building practical projects, exploring new technologies, and continuously improving my development skills. My goal is to become a Full Stack Developer and gain practical industry experience.",

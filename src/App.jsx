@@ -4,6 +4,19 @@ import Modal from './Modal'
 import Icon from './Icon'
 
 const NAV = ['Home', 'Projects', 'Certificates', 'Hackathons', 'Contact']
+const THEMES = [
+  { id: 'red', label: 'Red', hex: '#FE1D37' },
+  { id: 'blue', label: 'Blue', hex: '#093E78' },
+  { id: 'pink', label: 'Baby Pink', hex: '#F4C2C2' },
+  { id: 'lime', label: 'Lime Green', hex: '#C5F231' },
+]
+const LEGACY_THEMES = { day: 'red', night: 'blue' }
+const VALID_THEMES = new Set(THEMES.map((t) => t.id))
+const getInitialTheme = () => {
+  const saved = localStorage.getItem('dv-theme')
+  const mapped = LEGACY_THEMES[saved] || saved
+  return VALID_THEMES.has(mapped) ? mapped : 'red'
+}
 const sid = (n) => n.toLowerCase()
 
 function Socials() {
@@ -87,7 +100,8 @@ function Lightbox({ item, icon, zoom, onToggleZoom }) {
 }
 
 export default function App() {
-  const [theme, setTheme] = useState(() => localStorage.getItem('dv-theme') || 'day')
+  const [theme, setTheme] = useState(getInitialTheme)
+  const [themeMenu, setThemeMenu] = useState(false)
   const [active, setActive] = useState('home')
   const [menu, setMenu] = useState(false)
   const [about, setAbout] = useState(false)
@@ -99,6 +113,7 @@ export default function App() {
   const [certCat, setCertCat] = useState('All')
   const [top, setTop] = useState(false)
   const bar = useRef(null)
+  const themeRef = useRef(null)
   const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
   const [err, setErr] = useState({})
   const [status, setStatus] = useState(null)
@@ -107,6 +122,22 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('dv-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    if (!themeMenu) return
+    const onDown = (e) => {
+      if (themeRef.current && !themeRef.current.contains(e.target)) setThemeMenu(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setThemeMenu(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [themeMenu])
 
   // reveal-once + active section (IntersectionObserver)
   useEffect(() => {
@@ -139,7 +170,7 @@ export default function App() {
 
   useEffect(() => { setZoom(false) }, [cert, hack])
 
-  const go = (id) => { setMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
+  const go = (id) => { setMenu(false); setThemeMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
   const cats = ['All', ...new Set(c.projects.map((p) => p.category))]
   const list = c.projects.filter((p) => cat === 'All' || p.category === cat)
   const certCats = ['All', ...new Set(c.certificates.map((x) => x.category))]
@@ -179,9 +210,38 @@ export default function App() {
           {NAV.map((n) => <a key={n} href={'#' + sid(n)} className={active === sid(n) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}
         </nav>
         <div className="nav-r">
-          <button className="icon-btn" onClick={() => setTheme(theme === 'day' ? 'night' : 'day')} aria-label={`Switch to ${theme === 'day' ? 'night (blue)' : 'day (red)'} theme`}><Icon n={theme === 'day' ? 'sun' : 'moon'} /></button>
+          <div className="theme-wrap" ref={themeRef}>
+            <button
+              type="button"
+              className="icon-btn"
+              onClick={() => setThemeMenu((o) => !o)}
+              aria-label="Choose theme color"
+              aria-haspopup="menu"
+              aria-expanded={themeMenu}
+            >
+              <Icon n={theme === 'blue' ? 'moon' : 'sun'} />
+            </button>
+            {themeMenu && (
+              <div className="theme-pop" role="menu" aria-label="Theme color options">
+                {THEMES.map((t) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="menuitemradio"
+                    aria-checked={theme === t.id}
+                    className={'theme-opt' + (theme === t.id ? ' on' : '')}
+                    onClick={() => { setTheme(t.id); setThemeMenu(false) }}
+                  >
+                    <span className="theme-dot" style={{ background: t.hex }} aria-hidden="true" />
+                    <span className="theme-lbl">{t.label}</span>
+                    {theme === t.id && <Icon n="check" size={16} />}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           <button className="btn ghost talk" onClick={() => go('contact')}>Let's Talk <Icon n="arrow" size={16} /></button>
-          <button className="icon-btn burger" onClick={() => setMenu(!menu)} aria-label="Menu" aria-expanded={menu}><Icon n="menu" /></button>
+          <button className="icon-btn burger" onClick={() => { setThemeMenu(false); setMenu(!menu) }} aria-label="Menu" aria-expanded={menu}><Icon n="menu" /></button>
         </div>
       </header>
 

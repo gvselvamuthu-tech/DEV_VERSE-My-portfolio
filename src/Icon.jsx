@@ -19,6 +19,7 @@ const P = {
   user: <><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
   close: <path d="M18 6 6 18M6 6l12 12" />,
   menu: <path d="M3 6h18M3 12h18M3 18h18" />,
+  check: <path d="M20 6 9 17l-5-5" />,
 }
 export default function Icon({ n, size = 20 }) {
   return (
