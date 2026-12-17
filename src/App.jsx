@@ -109,6 +109,8 @@ export default function App() {
   const [cert, setCert] = useState(null)
   const [hack, setHack] = useState(null)
   const [zoom, setZoom] = useState(false)
+  const [copied, setCopied] = useState('')
+  const copyTimer = useRef(null)
   const [cat, setCat] = useState('All')
   const [certCat, setCertCat] = useState('All')
   const [top, setTop] = useState(false)
@@ -170,6 +172,33 @@ export default function App() {
   }, [])
 
   useEffect(() => { setZoom(false) }, [cert, hack])
+  useEffect(() => {
+    setCopied('')
+    return () => clearTimeout(copyTimer.current)
+  }, [proj])
+
+  async function copyText(kind, value) {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value)
+      } else {
+        const ta = document.createElement('textarea')
+        ta.value = value
+        ta.setAttribute('readonly', '')
+        ta.style.position = 'fixed'
+        ta.style.opacity = '0'
+        document.body.appendChild(ta)
+        ta.select()
+        document.execCommand('copy')
+        document.body.removeChild(ta)
+      }
+      setCopied(kind)
+      clearTimeout(copyTimer.current)
+      copyTimer.current = setTimeout(() => setCopied(''), 2200)
+    } catch {
+      setCopied('')
+    }
+  }
 
   const go = (id) => { setMenu(false); setThemeMenu(false); document.getElementById(id)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }) }
   const cats = ['All', ...new Set(c.projects.map((p) => p.category))]
@@ -295,12 +324,19 @@ export default function App() {
               <article key={p.id} className="card proj reveal" style={{ '--d': i * 90 + 'ms' }} tabIndex="0" role="button" onClick={() => setProj(p)} onKeyDown={(e) => e.key === 'Enter' && setProj(p)}>
                 <div className="pimg"><Thumb p={p} /></div>
                 <div className="pbody">
-                  <small className="cat">{p.category}</small><h3>{p.name}</h3><p>{p.short}</p>
+                  {p.status ? (
+                    <div className="meta-row">
+                      <small className="cat">{p.category}</small>
+                      <StatusBadge id={p.id} status={p.status} />
+                    </div>
+                  ) : <small className="cat">{p.category}</small>}
+                  <h3>{p.name}</h3><p>{p.short}</p>
+                  {p.demoCredentials && <p className="item-meta"><strong>Demo Login:</strong> Credentials available in View Details</p>}
                   <div className="tags">{p.tech.length ? p.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
                   <div className="row" onClick={(e) => e.stopPropagation()}>
                     <button className="btn solid sm" onClick={() => setProj(p)}>View Details</button>
-                    {p.github ? <a className="btn ghost sm" href={p.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub</button>}
-                    {p.demo ? <a className="btn ghost sm" href={p.demo} target="_blank" rel="noreferrer">Live Demo</a> : <button className="btn ghost sm" disabled>Live Demo</button>}
+                    {p.github !== null && (p.github ? <a className="btn ghost sm" href={p.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub</button>)}
+                    {p.demo ? <a className={'btn sm ' + (p.demoCredentials ? 'solid' : 'ghost')} href={p.demo} target="_blank" rel="noreferrer">Live Demo{p.demoCredentials && <Icon n="arrow" size={14} />}</a> : <button className="btn ghost sm" disabled>Live Demo</button>}
                   </div>
                 </div>
               </article>
@@ -416,15 +452,93 @@ export default function App() {
         {proj && (
           <div className="pd">
             <div className="pimg big"><Thumb p={proj} big /></div>
-            <h2>{proj.name}</h2><small className="cat">{proj.category}</small>
+            <h2>{proj.name}</h2>
+            {proj.status ? (
+              <div className="meta-row">
+                <small className="cat">{proj.category}</small>
+                <StatusBadge id={proj.id} status={proj.status} />
+              </div>
+            ) : <small className="cat">{proj.category}</small>}
             {proj.overview && <><h4>Overview</h4><p>{proj.overview}</p></>}
             {proj.problem && <><h4>Problem</h4><p>{proj.problem}</p></>}
             {proj.solution && <><h4>Solution</h4><p>{proj.solution}</p></>}
             {proj.features?.length > 0 && <><h4>Key features</h4><ul>{proj.features.map((x) => <li key={x}>{x}</li>)}</ul></>}
-            <h4>Technologies</h4><div className="tags">{proj.tech.length ? proj.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
+            {proj.architecture?.length > 0 && (
+              <>
+                <h4>System Architecture</h4>
+                <div className="arch-flow" role="img" aria-label={proj.architecture.join(' to ')}>
+                  {proj.architecture.map((step, idx) => (
+                    <span key={step} className="arch-step">
+                      {idx > 0 && <span className="arch-arr" aria-hidden="true">→</span>}
+                      <b>{step}</b>
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+            <h4>{proj.hardware?.length ? 'Software Technologies' : 'Technologies'}</h4><div className="tags">{proj.tech.length ? proj.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
+            {proj.hardware?.length > 0 && (
+              <>
+                <h4>Hardware Technologies</h4>
+                <div className="tags">{proj.hardware.map((h) => <span key={h}>{h}</span>)}</div>
+                {proj.firmware && <p className="item-meta">{proj.firmware}</p>}
+              </>
+            )}
+            {proj.images?.length > 0 && (
+              <>
+                <h4>Project Media & Setup</h4>
+                <div className="media-slots">
+                  {proj.images.map((m) => (
+                    <div key={m.label} className="media-slot">
+                      <strong>{m.label}</strong>
+                      <small className="muted">{m.note}</small>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            {proj.demoCredentials && (
+              <div className="demo-box">
+                <div className="demo-head">
+                  <h4>Demo Login Credentials</h4>
+                  {copied && (
+                    <span role="status" className="copy-ok">
+                      <Icon n="check" size={14} />{' '}
+                      {copied === 'email' ? 'Email copied!' : copied === 'password' ? 'Password copied!' : 'All credentials copied!'}
+                    </span>
+                  )}
+                </div>
+                <p className="muted demo-sub">Dedicated public demo account (read-only access).</p>
+                <div className="demo-rows">
+                  <div className="demo-row">
+                    <span className="demo-k">Demo Email</span>
+                    <code className="demo-v">{proj.demoCredentials.email}</code>
+                    <button type="button" className="btn ghost sm" onClick={() => copyText('email', proj.demoCredentials.email)}>
+                      <Icon n={copied === 'email' ? 'check' : 'copy'} size={14} /> {copied === 'email' ? 'Copied' : 'Copy Email'}
+                    </button>
+                  </div>
+                  <div className="demo-row">
+                    <span className="demo-k">Demo Password</span>
+                    <code className="demo-v">{proj.demoCredentials.password}</code>
+                    <button type="button" className="btn ghost sm" onClick={() => copyText('password', proj.demoCredentials.password)}>
+                      <Icon n={copied === 'password' ? 'check' : 'copy'} size={14} /> {copied === 'password' ? 'Copied' : 'Copy Password'}
+                    </button>
+                  </div>
+                </div>
+                <div className="demo-actions">
+                  <button
+                    type="button"
+                    className="btn ghost sm"
+                    onClick={() => copyText('all', `Demo Email: ${proj.demoCredentials.email}\nDemo Password: ${proj.demoCredentials.password}`)}
+                  >
+                    <Icon n={copied === 'all' ? 'check' : 'copy'} size={14} /> {copied === 'all' ? 'Copied All' : 'Copy All'}
+                  </button>
+                </div>
+              </div>
+            )}
             <div className="row">
-              {proj.github ? <a className="btn solid sm" href={proj.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub not added</button>}
-              {proj.demo ? <a className="btn solid sm" href={proj.demo} target="_blank" rel="noreferrer">Live Demo</a> : <button className="btn ghost sm" disabled>Live demo not added</button>}
+              {proj.github !== null && (proj.github ? <a className="btn solid sm" href={proj.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub not added</button>)}
+              {proj.demo ? <a className={'btn solid' + (proj.demoCredentials ? '' : ' sm')} href={proj.demo} target="_blank" rel="noreferrer">Live Demo{proj.demoCredentials && <Icon n="arrow" size={16} />}</a> : <button className="btn ghost sm" disabled>Live demo not added</button>}
             </div>
           </div>
         )}
