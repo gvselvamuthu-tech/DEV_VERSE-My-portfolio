@@ -94,9 +94,9 @@ export const certificates = [
 ]
 
 export const hackathons = [
-  { id: 'hacxlerate-2026-round-1', name: 'HacXLerate 2026 – Round 1', organizer: 'byteXL', date: '', venue: '', team: 'Hack Masters', problemStatement: 'AI-Powered Student Analytics and Success Platform', project: '', status: 'Participation (national-level hackathon)', certId: '', image: img('hacxlerate-2026-round-1'), pdf: pdf('hacxlerate-2026-round-1') },
+  { id: 'hacxlerate-2026-round-1', name: 'HacXLerate 2026 – Round 1', organizer: 'byteXL', date: '', venue: '', team: 'Hack Masters', problemStatement: 'AI-Powered Student Analytics and Success Platform', project: 'LEARNLYTICS AI: STUDENT PERFORMANCE ANALYTICS AND EXPLAINABLE EARLY-WARNING SUPPORT SYSTEM', status: 'Participation (national-level hackathon)', certId: '', image: img('hacxlerate-2026-round-1'), pdf: pdf('hacxlerate-2026-round-1') },
   { id: 'xird-innovation-challenges-2026', name: 'Second National-Level Hackathon – Innovation Challenges 2026', organizer: 'Xavier Institute for Research and Development (XIRD)', date: '18–19 Apr 2026', venue: '', team: '', problemStatement: '', idea: 'AI Development', project: '', status: 'Participation (presented an idea)', certId: 'XIRD-2603-H0042-1', image: img('xird-innovation-challenges-2026'), pdf: pdf('xird-innovation-challenges-2026') },
-  { id: 'quantexa-24h-hackathon', name: 'Quantexa – 24 Hours Hackathon', organizer: 'HackHere', date: '19–20 Sep 2026', venue: 'SNS Innovation Hub, Coimbatore', team: '', problemStatement: '', project: '', status: 'Participant', certId: '', image: img('quantexa-24h-hackathon'), pdf: pdf('quantexa-24h-hackathon') },
+  { id: 'quantexa-24h-hackathon', name: 'Quantexa – 24 Hours Hackathon', organizer: 'HackHere', date: '19–20 Sep 2026', venue: 'SNS Innovation Hub, Coimbatore', team: '', problemStatement: '', project: 'SYNTRA – Intelligent Traffic Signal Optimization Using Classical and Quantum Computing', status: 'Participant', certId: '', image: img('quantexa-24h-hackathon'), pdf: pdf('quantexa-24h-hackathon') },
 ]
 
 export const config = {
