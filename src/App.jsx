@@ -216,27 +216,42 @@ export default function App() {
     if (f.message.trim().length < 10) er.message = 'Write at least 10 characters'
     setErr(er); setStatus(null)
     if (Object.keys(er).length) return
-    const ep = import.meta.env.VITE_FORM_ENDPOINT?.trim()
-    if (!ep) return setStatus({ ok: false, t: 'The contact form is not connected yet, so your message was NOT sent. Set VITE_FORM_ENDPOINT in .env.' })
+    // Uses VITE_FORM_ENDPOINT when set; otherwise FormSubmit (free, no signup) delivers
+    // submissions straight to the portfolio email address.
+    const ep = import.meta.env.VITE_FORM_ENDPOINT?.trim() || `https://formsubmit.co/${c.email}`
+    const payload = {
+      name: f.name.trim(),
+      email: f.email.trim(),
+      subject: f.subject.trim(),
+      message: f.message.trim(),
+      _subject: `Portfolio Contact: ${f.subject.trim()}`,
+      _template: 'table',
+      _captcha: 'false',
+    }
+    const mailto = `mailto:${c.email}?subject=${encodeURIComponent('Portfolio Contact: ' + payload.subject)}&body=${encodeURIComponent(`${payload.message}\n\nFrom: ${payload.name} <${payload.email}>`)}`
     setSending(true)
     try {
-      const r = await fetch(ep, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          name: f.name.trim(),
-          email: f.email.trim(),
-          subject: f.subject.trim(),
-          message: f.message.trim(),
-        }),
-      })
-      const data = await r.json().catch(() => null)
+      const body = new URLSearchParams()
+      Object.entries(payload).forEach(([k, v]) => body.append(k, v))
+      const ctrl = new AbortController()
+      const timer = setTimeout(() => ctrl.abort(), 15000)
+      let r
+      try {
+        r = await fetch(ep, { method: 'POST', body, headers: { Accept: 'application/json' }, signal: ctrl.signal })
+      } finally {
+        clearTimeout(timer)
+      }
+      const text = await r.text().catch(() => '')
+      let data = null
+      try { data = JSON.parse(text) } catch { /* FormSubmit answers with HTML */ }
       if (!r.ok || data?.ok === false || data?.success === false || data?.success === 'false') {
-        throw new Error(data?.error || data?.message || '')
+        throw new Error(data?.error || data?.message || `Request failed (${r.status})`)
       }
       setStatus({ ok: true, t: 'Message sent. Thank you!' }); setF({ name: '', email: '', subject: '', message: '' })
     } catch (ex) {
-      setStatus({ ok: false, t: ex?.message || 'Sending failed. Please try again later.' })
+      // If the form service is unreachable, fall back to the visitor's email app.
+      setStatus({ ok: false, t: `Automatic sending failed. Please send it from your email app to ${c.email} instead.`, mailto })
+      window.location.href = mailto
     } finally {
       setSending(false)
     }
@@ -407,7 +422,7 @@ export default function App() {
             <form className="card pad reveal" onSubmit={submit} noValidate>
               {field('name', 'Name')}{field('email', 'Email')}{field('subject', 'Subject')}{field('message', 'Message', true)}
               <button className="btn solid" type="submit" disabled={sending}>{sending ? 'Sending...' : 'Send Message'}</button>
-              {status && <p role="status" className={'status ' + (status.ok ? 'ok' : 'bad')}>{status.t}</p>}
+              {status && <p role="status" className={'status ' + (status.ok ? 'ok' : 'bad')}>{status.t}{status.mailto && <> <a href={status.mailto}>Open email app</a></>}</p>}
             </form>
           </div>
         </section>
