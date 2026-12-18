@@ -4,6 +4,30 @@ const pdf = (f) => `/certificates-pdf/${f}.pdf`
 
 export const projects = [
   {
+    id: 'syntra-quantum-traffic',
+    name: 'SYNTRA – Intelligent Traffic Signal Optimization Using Classical and Quantum Computing',
+    category: 'Quantum Computing',
+    status: 'Quantexa 24H Hackathon',
+    short: 'A Streamlit traffic control room that optimizes signal phases with a QUBO formulation, solved using both a classical exhaustive optimizer and QAOA quantum simulation on Qiskit Aer.',
+    overview: 'SYNTRA is an intelligent traffic signal optimization dashboard prepared for the Quantexa 24 Hours Hackathon. It selects the best green-signal phase for every intersection in a road network using classical optimization and quantum computing, then compares both results side by side in a live control-room interface.',
+    problem: 'Fixed or manual traffic signal timing wastes fuel and increases waiting time at junctions, and emergency vehicles lose critical minutes in congested corridors.',
+    solution: 'SYNTRA converts feasible green-signal phases into a QUBO problem, solves it with a deterministic classical optimizer and a QAOA circuit on Qiskit AerSimulator, and presents the results in a Streamlit dashboard with an emergency green corridor, live traffic animation, maps and accident/SOS simulation.',
+    features: [
+      'Classical exhaustive optimizer and one-layer QAOA grid search on Qiskit AerSimulator',
+      'Graceful classical fallback when the Qiskit native runtime is unavailable',
+      'Team 1 traffic generator and NetworkX road network integrated through a data adapter',
+      'Live four-way junction animation with queue meters and signal phases',
+      'Emergency SOS workflow with priority green corridor routing and optional Twilio SMS alerts',
+      'Interactive Tamil Nadu map with Folium and click-to-pin road topology detection',
+      'OpenCV-based accident video motion test',
+      'Modern dark control-room UI with a collapsible icon-based control panel',
+    ],
+    tech: ['Python', 'Streamlit', 'Qiskit', 'Qiskit Aer', 'QAOA', 'QUBO', 'NetworkX', 'Pandas', 'NumPy', 'OpenCV', 'Folium', 'Matplotlib', 'Twilio'],
+    github: 'https://github.com/gvselvamuthu-tech/quantum-x2',
+    demo: '',
+    image: '/images/projects/syntra.png',
+  },
+  {
     id: 'mart-grocery-store',
     name: 'FreshCart – Mart Grocery Store System',
     category: 'Web Application',
