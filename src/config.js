@@ -24,7 +24,7 @@ export const projects = [
     ],
     tech: ['Python', 'Streamlit', 'Qiskit', 'Qiskit Aer', 'QAOA', 'QUBO', 'NetworkX', 'Pandas', 'NumPy', 'OpenCV', 'Folium', 'Matplotlib', 'Twilio'],
     github: 'https://github.com/gvselvamuthu-tech/quantum-x2',
-    demo: '',
+    demo: 'https://syntra-traffic.streamlit.app',
     image: '/images/projects/syntra.png',
   },
   {
