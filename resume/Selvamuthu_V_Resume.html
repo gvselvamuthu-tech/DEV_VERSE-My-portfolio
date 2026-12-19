@@ -11,7 +11,7 @@
     font-family: 'Segoe UI', Calibri, Arial, sans-serif;
     color: #111;
     font-size: 9.5pt;
-    line-height: 1.42;
+    line-height: 1.4;
     background: #fff;
   }
   .page {
@@ -23,8 +23,7 @@
   }
 
   /* ---------- Header ---------- */
-  .top { border-bottom: 2.2px solid #111; padding-bottom: 9px; margin-bottom: 11px; }
-  .name-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px; }
+  .top { border-bottom: 2.2px solid #111; padding-bottom: 8px; margin-bottom: 10px; }
   h1 {
     font-size: 26pt;
     font-weight: 800;
@@ -32,26 +31,24 @@
     line-height: 1.05;
     color: #111;
   }
-  h1 span { color: #111; }
   .role {
     font-size: 10.6pt;
     font-weight: 600;
     color: #111;
     letter-spacing: .25px;
-    margin-top: 3px;
+    margin-top: 2px;
   }
   .contact {
-    text-align: right;
     font-size: 8.4pt;
     color: #222;
-    line-height: 1.6;
-    white-space: nowrap;
+    line-height: 1.55;
+    margin-top: 5px;
   }
   .contact a { color: #222; text-decoration: none; }
-  .contact b { color: #111; font-weight: 700; }
+  .sep { margin: 0 5px; color: #222; }
 
   /* ---------- Sections ---------- */
-  .sec { margin-top: 11px; }
+  .sec { margin-top: 10px; }
   .sec-title {
     display: flex;
     align-items: center;
@@ -61,7 +58,7 @@
     letter-spacing: 1.35px;
     text-transform: uppercase;
     color: #111;
-    margin-bottom: 5px;
+    margin-bottom: 4px;
   }
   .sec-title::after {
     content: "";
@@ -80,38 +77,30 @@
   .edu-sub .cgpa { font-weight: 600; color: #111; white-space: nowrap; }
 
   /* ---------- Skills ---------- */
-  .skill { display: flex; gap: 8px; margin-top: 2px; }
-  .skill b { min-width: 132px; color: #111; font-weight: 700; }
-  .skill span { flex: 1; }
+  .skill { margin-top: 2px; }
+  .skill b { color: #111; font-weight: 700; }
 
   /* ---------- Projects / items ---------- */
-  .item { margin-top: 6px; }
-  .item:first-of-type { margin-top: 1px; }
+  .item { margin-top: 5px; }
+  .item:first-of-type { margin-top: 0; }
+  .item-title strong { font-size: 9.9pt; color: #111; }
+  .stack { font-size: 8.3pt; color: #333; }
+  .meta { font-size: 8.8pt; font-weight: 600; color: #222; white-space: nowrap; }
   .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
   .item-head strong { font-size: 9.9pt; color: #111; }
-  .stack {
-    font-size: 7.9pt;
-    font-weight: 600;
-    color: #111;
-    background: #eef0f2;
-    padding: 1px 6px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-  ul { list-style: none; margin-top: 1.5px; }
-  li { position: relative; padding-left: 11px; margin-top: 2px; }
+  .org { font-size: 8.9pt; color: #333; }
+  ul { list-style: none; margin-top: 1px; }
+  li { position: relative; padding-left: 11px; margin-top: 1.5px; }
   li::before {
     content: "";
     position: absolute;
     left: 1.5px;
-    top: 6.2px;
+    top: 6.1px;
     width: 3.6px;
     height: 3.6px;
     border-radius: 50%;
     background: #111;
   }
-  .two-col { column-count: 2; column-gap: 18px; }
-  .two-col li { break-inside: avoid; }
 </style>
 </head>
 <body>
@@ -119,23 +108,16 @@
 
   <!-- HEADER -->
   <header class="top">
-    <div class="name-row">
-      <div>
-        <h1>SELVAMUTHU <span>V</span></h1>
-        <div class="role">Aspiring Full Stack Developer &nbsp;|&nbsp; B.Tech IT Student</div>
-      </div>
-      <div class="contact">
-        <div>Kanchipuram, Tamil Nadu, India</div>
-        <div><b>Mail:</b> <a href="mailto:gvselvamuthu@gmail.com">gvselvamuthu@gmail.com</a></div>
-        <div><b>GitHub:</b> <a href="https://github.com/gvselvamuthu-tech">github.com/gvselvamuthu-tech</a></div>
-        <div><b>LinkedIn:</b> <a href="https://www.linkedin.com/in/gvselvamuthu-it">linkedin.com/in/gvselvamuthu-it</a></div>
-      </div>
+    <h1>SELVAMUTHU V</h1>
+    <div class="role">Aspiring Full Stack Developer | B.Tech IT Student</div>
+    <div class="contact">
+      <span>Kanchipuram, Tamil Nadu, India</span><span class="sep">|</span><a href="mailto:gvselvamuthu@gmail.com">gvselvamuthu@gmail.com</a><span class="sep">|</span><a href="https://github.com/gvselvamuthu-tech">github.com/gvselvamuthu-tech</a><span class="sep">|</span><a href="https://www.linkedin.com/in/gvselvamuthu-it">linkedin.com/in/gvselvamuthu-it</a>
     </div>
   </header>
 
-  <!-- OBJECTIVE -->
+  <!-- SUMMARY -->
   <section class="sec">
-    <div class="sec-title">Career Objective</div>
+    <div class="sec-title">Professional Summary</div>
     <p>B.Tech IT student at Excel Engineering College with a strong interest in Full Stack Development. Hands-on with responsive web applications, AI tools and IoT prototypes using HTML, CSS, JavaScript, Python, Node.js, Express.js and MongoDB. Seeking an internship to grow as a full stack developer.</p>
   </section>
 
@@ -143,8 +125,8 @@
   <section class="sec">
     <div class="sec-title">Education</div>
     <div class="edu-row">
-      <strong>Bachelor of Technology (B.Tech) &ndash; Information Technology</strong>
-      <span class="edu-date">2025 &ndash; 2029</span>
+      <strong>Bachelor of Technology (B.Tech) - Information Technology</strong>
+      <span class="edu-date">2025 - 2029</span>
     </div>
     <div class="edu-sub">
       <span>Excel Engineering College, Komarapalayam, Tamil Nadu</span>
@@ -155,11 +137,11 @@
   <!-- SKILLS -->
   <section class="sec">
     <div class="sec-title">Technical Skills</div>
-    <div class="skill"><b>Languages &amp; Web</b><span>Java (Basic), Python (Basic), HTML, CSS, JavaScript</span></div>
-    <div class="skill"><b>Backend</b><span>Node.js, Express.js, REST APIs</span></div>
-    <div class="skill"><b>Databases</b><span>MySQL (Basic), MongoDB (Basic), MongoDB Atlas, LocalStorage</span></div>
-    <div class="skill"><b>AI &amp; IoT</b><span>OpenCV, Tesseract OCR, ESP32, Arduino IDE, C++</span></div>
-    <div class="skill"><b>Tools &amp; Platforms</b><span>GitHub, Vercel, VS Code, Antigravity, OpenCode, Ollama, Chart.js</span></div>
+    <div class="skill"><b>Languages &amp; Web:</b> Java (Basic), Python (Basic), HTML, CSS, JavaScript</div>
+    <div class="skill"><b>Backend:</b> Node.js, Express.js, REST APIs</div>
+    <div class="skill"><b>Databases:</b> MySQL (Basic), MongoDB (Basic), MongoDB Atlas, LocalStorage</div>
+    <div class="skill"><b>AI &amp; IoT:</b> OpenCV, Tesseract OCR, ESP32, Arduino IDE, C++</div>
+    <div class="skill"><b>Tools &amp; Platforms:</b> GitHub, Vercel, VS Code, Antigravity, OpenCode, Ollama, Chart.js</div>
   </section>
 
   <!-- PROJECTS -->
@@ -167,9 +149,9 @@
     <div class="sec-title">Projects</div>
 
     <div class="item">
-      <div class="item-head">
-        <strong>FreshCart &ndash; Mart Grocery Store System</strong>
-        <span class="stack">HTML &middot; CSS &middot; JavaScript &middot; LocalStorage &middot; Vercel</span>
+      <div class="item-title">
+        <strong>FreshCart - Mart Grocery Store System</strong>
+        <span class="stack">| HTML, CSS, JavaScript, LocalStorage, Vercel</span>
       </div>
       <ul>
         <li>Responsive grocery store with 35 products, live search, filters, wishlist and cart saved in localStorage; checkout via WhatsApp.</li>
@@ -177,9 +159,9 @@
     </div>
 
     <div class="item">
-      <div class="item-head">
-        <strong>AgroGuard &ndash; IoT Smart Agriculture System</strong>
-        <span class="stack">ESP32 &middot; C++ &middot; Node.js &middot; Express.js &middot; MongoDB Atlas &middot; Chart.js</span>
+      <div class="item-title">
+        <strong>AgroGuard - IoT Smart Agriculture System</strong>
+        <span class="stack">| ESP32, C++, Node.js, Express.js, MongoDB Atlas, Chart.js</span>
       </div>
       <ul>
         <li>IoT prototype with sensor-based intrusion detection, local buzzer/lamp alarm and a JWT-secured dashboard for soil, rain, weather and alerts.</li>
@@ -187,9 +169,9 @@
     </div>
 
     <div class="item">
-      <div class="item-head">
+      <div class="item-title">
         <strong>Smart Medicine Identification System Using OCR</strong>
-        <span class="stack">Python &middot; OpenCV &middot; Tesseract OCR &middot; MySQL</span>
+        <span class="stack">| Python, OpenCV, Tesseract OCR, MySQL</span>
       </div>
       <ul>
         <li>Web app that extracts medicine details from package images using OCR with barcode recognition and multilingual support.</li>
@@ -197,27 +179,41 @@
     </div>
 
     <div class="item">
-      <div class="item-head">
-        <strong>Excel Event Hub &nbsp;<span style="font-weight:400;color:#444">| 26 HRS Hackathon &ndash; NEXUS</span></strong>
-        <span class="stack">HTML &middot; CSS &middot; JavaScript &middot; Node.js &middot; Express.js &middot; MongoDB</span>
+      <div class="item-title">
+        <strong>Excel Event Hub | 26 HRS Hackathon - NEXUS</strong>
+        <span class="stack">| HTML, CSS, JavaScript, Node.js, Express.js, MongoDB</span>
       </div>
       <ul>
-        <li>College event website with event listings, registration, QR entry and admin workflows &middot; Hackathon site for team registration and admin management.</li>
+        <li>College event website with event listings, registration, QR entry and admin workflows; hackathon site for team registration and admin management.</li>
       </ul>
     </div>
   </section>
 
-  <!-- INTERNSHIP & CERTIFICATIONS -->
+  <!-- INTERNSHIP EXPERIENCE -->
   <section class="sec">
-    <div class="sec-title">Internship &amp; Certifications</div>
-    <ul class="two-col">
-      <li><b>Cybersecurity Job Simulation</b> &ndash; Mastercard &times; Forage <span class="muted">(Dec 2026)</span></li>
-      <li><b>Python Full Stack Development Internship</b> &ndash; Tech Vedhu <span class="muted">(Aug &ndash; Sep 2026)</span></li>
-      <li><b>GenAI Powered Data Analytics Job Simulation</b> &ndash; Tata Group &times; Forage <span class="muted">(Dec 2026)</span></li>
-      <li><b>Cloud Computing in Practice</b> &ndash; Inovate Solution Technology <span class="muted">(Aug 2026)</span></li>
-      <li><b>Dive into AI Workshop (RGF 2026)</b> &ndash; Rathinam Group of Institutions <span class="muted">(Mar 2026)</span></li>
-      <li><b>ASHTRA 2K26 Paper Presentation</b> &ndash; Karpagam Institute of Technology <span class="muted">(Apr 2026)</span></li>
-      <li><b>Teamfinity 2026</b> &ndash; Excel Engineering College</li>
+    <div class="sec-title">Internship Experience</div>
+    <div class="item">
+      <div class="item-head">
+        <strong>Python Full Stack Development Internship</strong>
+        <span class="meta">06 Aug 2026 - 07 Sep 2026</span>
+      </div>
+      <div class="org">Tech Vedhu</div>
+      <ul>
+        <li>Internship training in Python Full Stack Development; certificate issued 26 Nov 2026.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section class="sec">
+    <div class="sec-title">Certifications</div>
+    <ul>
+      <li><b>Cybersecurity Job Simulation</b> - Mastercard x Forage <span class="muted">(Dec 2026)</span></li>
+      <li><b>GenAI Powered Data Analytics Job Simulation</b> - Tata Group x Forage <span class="muted">(Dec 2026)</span></li>
+      <li><b>Cloud Computing in Practice</b> - Inovate Solution Technology <span class="muted">(Aug 2026)</span></li>
+      <li><b>Dive into AI Workshop (RGF 2026)</b> - Rathinam Group of Institutions <span class="muted">(Mar 2026)</span></li>
+      <li><b>ASHTRA 2K26 Paper Presentation</b> - Karpagam Institute of Technology <span class="muted">(Apr 2026)</span></li>
+      <li><b>Teamfinity 2026 - Certificate of Participation</b> - Excel Engineering College</li>
     </ul>
   </section>
 
@@ -225,11 +221,11 @@
   <section class="sec">
     <div class="sec-title">Achievements &amp; Hackathons</div>
     <ul>
-      <li><b>2nd Prize &ndash; &ldquo;Technical Web Developing&rdquo;</b> &ndash; Excel Engineering College, Dept. of IT <span class="muted">(Aug 2026)</span></li>
-      <li><b>HacXLerate 2026 &ndash; Round 1 (byteXL)</b> &ndash; Team Hack Masters; built LEARNLYTICS AI student analytics system.</li>
-      <li><b>Quantexa &ndash; 24 Hours Hackathon (HackHere)</b> &ndash; SYNTRA: quantum traffic signal optimization.</li>
-      <li><b>Innovation Challenges 2026 (XIRD)</b> &ndash; National-level hackathon; presented an AI Development idea.</li>
-      <li><b>Srinivasa Ramanujan Mathematical Competitions 2025&ndash;26</b> &ndash; ISTE Tamilnadu Section; Level 1 (Chapter) &amp; Level 2 (State).</li>
+      <li><b>2nd Prize - "Technical Web Developing"</b> - Excel Engineering College, Dept. of IT <span class="muted">(Aug 2026)</span></li>
+      <li><b>HacXLerate 2026 - Round 1 (byteXL)</b> - Team Hack Masters; built LEARNLYTICS AI student analytics system.</li>
+      <li><b>Quantexa - 24 Hours Hackathon (HackHere)</b> - SYNTRA: quantum traffic signal optimization.</li>
+      <li><b>Innovation Challenges 2026 (XIRD)</b> - National-level hackathon; presented an AI Development idea.</li>
+      <li><b>Srinivasa Ramanujan Mathematical Competitions 2025-26</b> - ISTE Tamilnadu Section; Level 1 (Chapter) &amp; Level 2 (State).</li>
     </ul>
   </section>
 
