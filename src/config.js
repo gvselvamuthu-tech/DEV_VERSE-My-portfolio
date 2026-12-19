@@ -4,6 +4,31 @@ const pdf = (f) => `/certificates-pdf/${f}.pdf`
 
 export const projects = [
   {
+    id: 'learnlytics-ai',
+    name: 'Learnlytics AI – Student Performance Analytics & Explainable Early-Warning Support System',
+    category: 'AI / EdTech',
+    status: 'Live on Vercel',
+    short: 'A full-stack educational analytics platform that unifies attendance, marks, and assignment data into transparent dashboards, rule-based early-warning screening, and actionable student support recommendations.',
+    overview: 'Learnlytics AI is a full-stack education analytics platform built for teachers, coordinators, and advisors. It combines a Next.js dashboard with a FastAPI backend and an optional Streamlit staff portal to present student KPIs, explainable risk screening, recommendations, and follow-up tracking.',
+    problem: 'Student attendance, marks, and assignment data are scattered across spreadsheets, making it hard for staff to spot students who need support early and to understand why a student was flagged.',
+    solution: 'Learnlytics AI centralizes student records in a validated SQLite database, computes transparent rule-based screening scores with human-reviewable evidence, generates practical recommendations, and exposes everything through REST APIs and responsive dashboards.',
+    features: [
+      'Next.js responsive dashboard with live KPI cards, search, and risk/department filters',
+      'FastAPI REST API for student CRUD, KPIs, analytics, recommendations, and AI tutor',
+      'Explainable rule-based early-warning screening with configurable thresholds and weights',
+      'Transparent evidence and suggested support actions for every flagged student',
+      'Role-based Streamlit staff/student portal with analytics and follow-up workflow',
+      'CSV import/export, validation, duplicate detection, and SQLite persistence',
+      'Optional OpenAI-powered multilingual AI Tutor (English, Tamil, Tanglish)',
+      'Deployed with Vercel Services routing Next.js and FastAPI on one domain',
+    ],
+    tech: ['Next.js 16', 'React', 'TypeScript', 'Tailwind CSS', 'Python', 'FastAPI', 'Streamlit', 'SQLite', 'Pandas', 'NumPy', 'OpenAI API', 'Vercel Services', 'GitHub'],
+    architecture: ['Next.js Frontend', 'Vercel Services', 'FastAPI Backend', 'SQLite + Risk Engine'],
+    github: 'https://github.com/gvselvamuthu-tech/learnlytics',
+    demo: 'https://learnlytics-eta.vercel.app/',
+    image: '/images/projects/learnlytics.png',
+  },
+  {
     id: 'syntra-quantum-traffic',
     name: 'SYNTRA – Intelligent Traffic Signal Optimization Using Classical and Quantum Computing',
     category: 'Quantum Computing',
