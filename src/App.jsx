@@ -573,7 +573,7 @@ export default function App() {
             {cert.certId && <p className="item-meta"><strong>Certificate ID:</strong> {cert.certId}</p>}
             {cert.description && <p className="item-meta">{cert.description}</p>}
             <div className="row">
-              {cert.pdf && <a className="btn solid sm" href={cert.pdf} download><Icon n="download" size={16} /> Download original PDF</a>}
+              {cert.pdf && <a className="btn solid sm" href={cert.pdf} download><Icon n="download" size={16} /> Download PDF</a>}
             </div>
           </div>
         )}
@@ -596,7 +596,7 @@ export default function App() {
             <p className="item-meta"><strong>Project:</strong> {hack.project || 'to be added'}</p>
             {hack.certId && <p className="item-meta"><strong>Certificate ID:</strong> {hack.certId}</p>}
             <div className="row">
-              {hack.pdf && <a className="btn solid sm" href={hack.pdf} download><Icon n="download" size={16} /> Download original PDF</a>}
+              {hack.pdf && <a className="btn solid sm" href={hack.pdf} download><Icon n="download" size={16} /> Download PDF</a>}
             </div>
           </div>
         )}
