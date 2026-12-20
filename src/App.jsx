@@ -268,7 +268,7 @@ export default function App() {
     <>
       <div className="progress" ref={bar} />
       <header className="nav">
-        <a href="#home" className="logo" onClick={(e) => { e.preventDefault(); go('home') }}><b>DV</b><span>DEV_VERSE</span></a>
+        <a href="#home" className="logo" aria-label="DEV_VERSE home" onClick={(e) => { e.preventDefault(); go('home') }}><img src="/images/logo.png" alt="DEV_VERSE" width="127" height="74" /></a>
         <nav className={menu ? 'open' : ''} aria-label="Main">
           {NAV.map((n) => <a key={n} href={'#' + sid(n)} className={active === sid(n) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}
         </nav>
@@ -429,7 +429,7 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <div className="logo"><b>DV</b><span>DEV_VERSE</span></div>
+        <div className="logo"><img src="/images/logo.png" alt="DEV_VERSE logo" width="127" height="74" /></div>
         <nav aria-label="Footer">{NAV.map((n) => <a key={n} href={'#' + sid(n)} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}</nav>
         <Socials />
         <p>© {new Date().getFullYear()} {c.name} · Built with ❤️</p>
