@@ -11,19 +11,19 @@
     font-family: 'Segoe UI', Calibri, Arial, sans-serif;
     color: #111;
     font-size: 9.5pt;
-    line-height: 1.4;
+    line-height: 1.36;
     background: #fff;
   }
   .page {
     width: 210mm;
     min-height: 297mm;
     margin: 0 auto;
-    padding: 11mm 14mm 10mm;
+    padding: 9mm 14mm 8mm;
     background: #fff;
   }
 
   /* ---------- Header ---------- */
-  .top { border-bottom: 2.2px solid #111; padding-bottom: 8px; margin-bottom: 10px; }
+  .top { border-bottom: 2.2px solid #111; padding-bottom: 6px; margin-bottom: 8px; }
   h1 {
     font-size: 26pt;
     font-weight: 800;
@@ -48,7 +48,7 @@
   .sep { margin: 0 5px; color: #222; }
 
   /* ---------- Sections ---------- */
-  .sec { margin-top: 10px; }
+  .sec { margin-top: 8px; }
   .sec-title {
     display: flex;
     align-items: center;
@@ -81,7 +81,7 @@
   .skill b { color: #111; font-weight: 700; }
 
   /* ---------- Projects / items ---------- */
-  .item { margin-top: 5px; }
+  .item { margin-top: 4px; }
   .item:first-of-type { margin-top: 0; }
   .item-title strong { font-size: 9.9pt; color: #111; }
   .stack { font-size: 8.3pt; color: #333; }
@@ -90,7 +90,7 @@
   .item-head strong { font-size: 9.9pt; color: #111; }
   .org { font-size: 8.9pt; color: #333; }
   ul { list-style: none; margin-top: 1px; }
-  li { position: relative; padding-left: 11px; margin-top: 1.5px; }
+  li { position: relative; padding-left: 11px; margin-top: 1px; }
   li::before {
     content: "";
     position: absolute;
@@ -147,6 +147,16 @@
   <!-- PROJECTS -->
   <section class="sec">
     <div class="sec-title">Projects</div>
+
+    <div class="item">
+      <div class="item-title">
+        <strong>LifeDrops - Blood Donation Coordination Web App</strong>
+        <span class="stack">| HTML, CSS, JavaScript, LocalStorage, Vercel</span>
+      </div>
+      <ul>
+        <li>Blood donation coordination app across 6 pages: donor search by blood group and area with approximate distance, 90-day cooldown check, health screening, certificate upload with admin review and request notifications.</li>
+      </ul>
+    </div>
 
     <div class="item">
       <div class="item-title">
