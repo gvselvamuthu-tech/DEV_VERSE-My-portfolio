@@ -12,6 +12,12 @@ const THEMES = [
 ]
 const LEGACY_THEMES = { day: 'red', night: 'blue' }
 const VALID_THEMES = new Set(THEMES.map((t) => t.id))
+const LOGO = {
+  red: '/images/logo.png',
+  blue: '/images/logo-blue.png',
+  pink: '/images/logo-pink.png',
+  lime: '/images/logo-lime.png',
+}
 const getInitialTheme = () => {
   const saved = localStorage.getItem('dv-theme')
   const mapped = LEGACY_THEMES[saved] || saved
@@ -125,6 +131,12 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     localStorage.setItem('dv-theme', theme)
   }, [theme])
+
+  useEffect(() => {
+    Object.values(LOGO).forEach((src) => { const i = new Image(); i.src = src })
+  }, [])
+
+  const logoSrc = LOGO[theme] || LOGO.red
 
   useEffect(() => {
     if (!themeMenu) return
@@ -268,7 +280,7 @@ export default function App() {
     <>
       <div className="progress" ref={bar} />
       <header className="nav">
-        <a href="#home" className="logo" aria-label="DEV_VERSE home" onClick={(e) => { e.preventDefault(); go('home') }}><img src="/images/logo.png" alt="DEV_VERSE" width="127" height="74" /></a>
+        <a href="#home" className="logo" aria-label="DEV_VERSE home" onClick={(e) => { e.preventDefault(); go('home') }}><img src={logoSrc} alt="DEV_VERSE" width="127" height="74" /></a>
         <nav className={menu ? 'open' : ''} aria-label="Main">
           {NAV.map((n) => <a key={n} href={'#' + sid(n)} className={active === sid(n) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}
         </nav>
@@ -429,7 +441,7 @@ export default function App() {
       </main>
 
       <footer className="foot">
-        <div className="logo"><img src="/images/logo.png" alt="DEV_VERSE logo" width="127" height="74" /></div>
+        <div className="logo"><img src={logoSrc} alt="DEV_VERSE logo" width="127" height="74" /></div>
         <nav aria-label="Footer">{NAV.map((n) => <a key={n} href={'#' + sid(n)} onClick={(e) => { e.preventDefault(); go(sid(n)) }}>{n}</a>)}</nav>
         <Socials />
         <p>© {new Date().getFullYear()} {c.name} · Built with ❤️</p>
