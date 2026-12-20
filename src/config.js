@@ -4,6 +4,31 @@ const pdf = (f) => `/certificates-pdf/${f}.pdf`
 
 export const projects = [
   {
+    id: 'lifedrops',
+    name: 'LifeDrops – Blood Donation Coordination Web App',
+    category: 'Web Application',
+    status: 'Live on Vercel',
+    short: 'A responsive blood donation coordination platform that connects donors, receivers and volunteers with blood-group search, 90-day cooldown checks, health screening, certificate review and an admin dashboard.',
+    overview: 'LifeDrops is a frontend web application built with HTML, CSS and vanilla JavaScript that helps communities find blood support faster. Donors register their availability, receivers create blood requests, and matching eligible donors receive in-app notifications. A demo admin dashboard lets coordinators review donor details and medical certificates.',
+    problem: 'When a patient urgently needs blood, finding an eligible donor nearby is slow and scattered across phone calls and messaging groups. There is no simple way to check who is available, who is on the 90-day cooldown, or which donors need medical review first.',
+    solution: 'LifeDrops brings donors, receivers and volunteers into one place: donors register with health screening and optional location, receivers post requests that notify matching non-flagged donors, and the Find Donor page filters by blood group and area with approximate distance. An admin dashboard handles certificate verification and record management.',
+    features: [
+      'Donor registration with validation, 90-day cooldown tracking and optional location sharing',
+      'Health screening that hides flagged donors from public search until reviewed',
+      'Medical certificate upload (image or PDF up to 2 MB) with admin verify / reject workflow',
+      'Blood requests with urgency levels and in-app notifications for matching donors',
+      'Find donors by blood group and area with approximate distance using geolocation',
+      'Volunteer registration, live statistics, stored data tables, JSON export and clear-data tools',
+      'Demo admin dashboard with two accounts, donor detail panel and record management',
+      'Responsive mobile layout, XSS-safe rendering and clear messages when browser storage is full',
+    ],
+    tech: ['HTML5', 'CSS3', 'JavaScript', 'LocalStorage', 'Geolocation API', 'FileReader API', 'Vercel', 'GitHub'],
+    architecture: ['Browser UI (HTML/CSS/JS)', 'LocalStorage Data Layer', 'Admin Review Dashboard'],
+    github: 'https://github.com/gvselvamuthu-tech/Life_Drops',
+    demo: 'https://life-drops-one.vercel.app/',
+    image: '/images/projects/lifedrops.png',
+  },
+  {
     id: 'learnlytics-ai',
     name: 'Learnlytics AI – Student Performance Analytics & Explainable Early-Warning Support System',
     category: 'AI / EdTech',
