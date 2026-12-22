@@ -252,6 +252,7 @@ export const config = {
     "I'm Selvamuthu V, a B.Tech Information Technology student at Excel Engineering College with a strong interest in Full Stack Development. I have basic knowledge of Java, Python, and web technologies. I enjoy building practical projects, exploring new technologies, and continuously improving my development skills. My goal is to become a Full Stack Developer and gain practical industry experience.",
   photo: '/images/profile.png',
   resume: '/resume/Selvamuthu_V_Resume.pdf', // put your PDF in public/resume/ with this name
+  altPortfolio: 'https://portfolio-selva-chi.vercel.app/', // scrolling-animation portfolio (hero play button)
   education: {
     degree: 'Bachelor of Technology (B.Tech) – Information Technology',
     school: 'Excel Engineering College',

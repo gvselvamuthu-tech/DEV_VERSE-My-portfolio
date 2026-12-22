@@ -330,6 +330,10 @@ export default function App() {
             <p className="intro reveal">{c.intro} 🚀</p>
             <div className="row reveal">
               <button className="btn solid" onClick={() => setAbout(true)}><Icon n="user" size={16} /> About Me <Icon n="arrow" size={16} /></button>
+              <a className="play-link" href={c.altPortfolio} target="_blank" rel="noreferrer" aria-label="Play scrolling-animation portfolio: Selvamuthu V - The Series (opens in new tab)" title="Play scrolling-animation portfolio (opens in new tab)">
+                <img src="/images/selva-series.svg" alt="" width="30" height="30" />
+                <span className="play-badge" aria-hidden="true"><Icon n="play" size={11} /></span>
+              </a>
               <Resume />
             </div>
             <div className="reveal"><Socials /></div>
