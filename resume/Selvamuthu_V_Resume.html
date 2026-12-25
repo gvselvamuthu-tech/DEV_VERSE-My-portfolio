@@ -10,15 +10,15 @@
   body {
     font-family: 'Segoe UI', Calibri, Arial, sans-serif;
     color: #111;
-    font-size: 9.5pt;
-    line-height: 1.36;
+    font-size: 9.3pt;
+    line-height: 1.33;
     background: #fff;
   }
   .page {
     width: 210mm;
     min-height: 297mm;
     margin: 0 auto;
-    padding: 9mm 14mm 8mm;
+    padding: 7mm 14mm 6mm;
     background: #fff;
   }
 
@@ -48,17 +48,17 @@
   .sep { margin: 0 5px; color: #222; }
 
   /* ---------- Sections ---------- */
-  .sec { margin-top: 8px; }
+  .sec { margin-top: 6px; }
   .sec-title {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 9.4pt;
+    font-size: 9.2pt;
     font-weight: 800;
     letter-spacing: 1.35px;
     text-transform: uppercase;
     color: #111;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
   }
   .sec-title::after {
     content: "";
@@ -81,9 +81,10 @@
   .skill b { color: #111; font-weight: 700; }
 
   /* ---------- Projects / items ---------- */
-  .item { margin-top: 4px; }
+  .item { margin-top: 3px; }
   .item:first-of-type { margin-top: 0; }
   .item-title strong { font-size: 9.9pt; color: #111; }
+  .item a { color: #111; text-decoration: none; }
   .stack { font-size: 8.3pt; color: #333; }
   .meta { font-size: 8.8pt; font-weight: 600; color: #222; white-space: nowrap; }
   .item-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
@@ -118,7 +119,7 @@
   <!-- SUMMARY -->
   <section class="sec">
     <div class="sec-title">Professional Summary</div>
-    <p>B.Tech IT student at Excel Engineering College with a strong interest in Full Stack Development. Hands-on with responsive web applications, AI tools and IoT prototypes using HTML, CSS, JavaScript, Python, Node.js, Express.js and MongoDB. Seeking an internship to grow as a full stack developer.</p>
+    <p>B.Tech IT student at Excel Engineering College with a strong interest in Full Stack Development. Hands-on with responsive web applications, AI tools and IoT prototypes using HTML, CSS, JavaScript, React, Python, Node.js, Express.js and MongoDB. Seeking an internship to grow as a full stack developer.</p>
   </section>
 
   <!-- EDUCATION -->
@@ -137,7 +138,7 @@
   <!-- SKILLS -->
   <section class="sec">
     <div class="sec-title">Technical Skills</div>
-    <div class="skill"><b>Languages &amp; Web:</b> Java (Basic), Python (Basic), HTML, CSS, JavaScript</div>
+    <div class="skill"><b>Languages &amp; Web:</b> Java (Basic), Python (Basic), HTML, CSS, JavaScript, React, Vite, Tailwind CSS</div>
     <div class="skill"><b>Backend:</b> Node.js, Express.js, REST APIs</div>
     <div class="skill"><b>Databases:</b> MySQL (Basic), MongoDB (Basic), MongoDB Atlas, LocalStorage</div>
     <div class="skill"><b>AI &amp; IoT:</b> OpenCV, Tesseract OCR, ESP32, Arduino IDE, C++</div>
@@ -147,6 +148,16 @@
   <!-- PROJECTS -->
   <section class="sec">
     <div class="sec-title">Projects</div>
+
+    <div class="item">
+      <div class="item-title">
+        <strong>SV Home Baking - Client Bakery Website</strong>
+        <span class="stack">| React, Vite, Tailwind CSS, JavaScript, WhatsApp Click-to-Chat, Vercel</span>
+      </div>
+      <ul>
+        <li>Built and deployed a live mobile-first website for a Chennai home bakery: searchable 13-item catalogue with real order photos, a validated order dialog that builds URL-encoded WhatsApp messages (no backend, cart or stored customer data), star-rating feedback, strict CSP security headers, 51 passing tests and 100 Lighthouse scores in Accessibility, Best Practices and SEO. Live: <a href="https://sv-home-baking-website.vercel.app/">sv-home-baking-website.vercel.app</a></li>
+      </ul>
+    </div>
 
     <div class="item">
       <div class="item-title">
