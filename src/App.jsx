@@ -366,7 +366,6 @@ export default function App() {
                   <div className="tags">{p.tech.length ? p.tech.map((t) => <span key={t}>{t}</span>) : <span>Add tech in config.js</span>}</div>
                   <div className="row" onClick={(e) => e.stopPropagation()}>
                     <button className="btn solid sm" onClick={() => setProj(p)}>View Details</button>
-                    {p.github !== null && (p.github ? <a className="btn ghost sm" href={p.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub</button>)}
                     {p.demo ? <a className={'btn sm ' + (p.demoCredentials ? 'solid' : 'ghost')} href={p.demo} target="_blank" rel="noreferrer">Live Demo{p.demoCredentials && <Icon n="arrow" size={14} />}</a> : <button className="btn ghost sm" disabled>Live Demo</button>}
                   </div>
                 </div>
@@ -568,7 +567,6 @@ export default function App() {
               </div>
             )}
             <div className="row">
-              {proj.github !== null && (proj.github ? <a className="btn solid sm" href={proj.github} target="_blank" rel="noreferrer">GitHub</a> : <button className="btn ghost sm" disabled>GitHub not added</button>)}
               {proj.demo ? <a className={'btn solid' + (proj.demoCredentials ? '' : ' sm')} href={proj.demo} target="_blank" rel="noreferrer">Live Demo{proj.demoCredentials && <Icon n="arrow" size={16} />}</a> : <button className="btn ghost sm" disabled>Live demo not added</button>}
             </div>
           </div>
